@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C1917'/%3E%3Crect x='14' y='18' width='36' height='30' rx='6' fill='%23D4AF37'/%3E%3Crect x='18' y='24' width='28' height='10' rx='3' fill='%23FFFBEB'/%3E%3Crect x='10' y='34' width='44' height='14' rx='4' fill='%23F5DF8A'/%3E%3Crect x='14' y='46' width='6' height='6' rx='2' fill='%23D4AF37'/%3E%3Crect x='44' y='46' width='6' height='6' rx='2' fill='%23D4AF37'/%3E%3C/svg%3E">
     <title>Sistem Informasi Mess Karyawan - PT Raja Emas Indonesia</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -79,13 +80,14 @@
 
             <!-- Role Switcher Pill & Sync Status -->
             <div class="flex items-center gap-2.5">
+                <!-- Cloud Sync Indicator -->
                 <div id="cloud-sync-badge" onclick="syncFromGoogleSheet(true)" title="Klik untuk sinkronisasi manual dari Google Sheet" class="cursor-pointer hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/85 backdrop-blur-xs border border-[#CBB58B]/60 text-xs font-bold text-stone-800 hover:bg-white transition shadow-2xs">
                     <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span id="cloud-sync-text">Cloud Terhubung</span>
                 </div>
 
                 <!-- Admin Mode Badge & Logout -->
-                <div class="bg-white/90 backdrop-blur-xs px-3 py-1.5 rounded-xl flex items-center gap-2.5 border border-[#CBB58B]/60 shadow-2xs">
+                <div id="admin-header-controls" class="bg-white/90 backdrop-blur-xs px-3.5 py-1.5 rounded-xl flex items-center gap-2 border border-[#CBB58B]/60 shadow-2xs">
                     <div class="flex items-center gap-1.5 text-xs font-extrabold text-stone-900">
                         <svg class="w-4 h-4 text-rei-gold-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                         <span id="header-admin-name">Mode HR ADMIN</span>
@@ -103,13 +105,13 @@
         <!-- Mobile Sidebar Backdrop -->
         <div id="mobile-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
 
-        <!-- SIDEBAR HR ADMIN (SOFT CHAMPAGNE GOLD SIDEBAR) -->
-        <aside id="sidebar-admin" class="fixed lg:static inset-y-0 left-0 top-[65px] lg:top-0 w-64 bg-[#FAF7F0] text-stone-800 flex flex-col justify-between z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0 border-r border-[#E4D8C1]">
-            <div class="p-3.5 space-y-4 overflow-y-auto">
+        <!-- SIDEBAR NAVIGATION (HR ADMIN PORTAL) -->
+        <aside id="sidebar-admin" class="fixed lg:sticky inset-y-0 left-0 top-[65px] lg:top-[65px] h-[calc(100vh-65px)] w-64 bg-[#FAF7F0] text-stone-800 flex flex-col justify-between z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0 border-r border-[#E4D8C1]">
+            <div class="p-3.5 space-y-4 overflow-y-auto flex-1">
                 <div class="px-2.5 py-2 flex items-center justify-between border-b border-[#E4D8C1]">
                     <div class="flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-rei-gold-dark"></span>
-                        <span class="text-[11px] font-extrabold text-rei-gold-dark uppercase tracking-wider">HR ADMIN PORTAL</span>
+                        <span id="sidebar-portal-title" class="text-[11px] font-extrabold text-rei-gold-dark uppercase tracking-wider">HR ADMIN PORTAL</span>
                     </div>
                     <div class="flex items-center gap-1">
                         <button type="button" onclick="syncFromGoogleSheet(true)" title="Tarik Data Terbaru dari Google Sheet" class="text-stone-500 hover:text-emerald-600 transition p-1.5 rounded-lg hover:bg-[#EFE6D5]">
@@ -121,8 +123,8 @@
                     </div>
                 </div>
 
-                <!-- Sub-Menu Terstruktur & Profesional -->
-                <div class="space-y-4">
+                <!-- MENU HR ADMIN -->
+                <div id="menu-group-admin" class="space-y-4">
                     <!-- Grup 1: Ringkasan & Operasional -->
                     <div class="space-y-1">
                         <p class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-stone-400">Ringkasan & Operasional</p>
@@ -192,7 +194,7 @@
                 </div>
             </div>
 
-            <div class="p-3.5 border-t border-[#E4D8C1] text-[11px] text-stone-600 flex justify-between items-center">
+            <div class="p-3.5 border-t border-[#E4D8C1] text-[11px] text-stone-600 flex justify-between items-center bg-[#F5EFE2]">
                 <button type="button" onclick="logoutAdmin()" class="text-rose-600 hover:text-rose-700 font-bold transition">Kunci Layar</button>
                 <span class="font-semibold text-rei-gold-dark">Admin Mode v3.1</span>
             </div>
@@ -207,7 +209,7 @@
 
             <!-- ADMIN VIEW 1: DASHBOARD -->
             <section id="a-pane-dashboard" class="hidden space-y-4">
-                <!-- Banner Visual Header Dashboard (Tema Emas Kalem / Champagne) -->
+                <!-- Banner Visual Header Dashboard -->
                 <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#EFE5D1] via-[#E5D3B3] to-[#F4EDE0] text-stone-800 p-4 sm:p-5 shadow-xs border border-[#D4C09A]/70">
                     <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div class="space-y-1.5 max-w-xl">
@@ -518,6 +520,7 @@
                         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-600"></span><span>PERMANENT</span></div>
                         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-600"></span><span>TRAINING</span></div>
                         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500"></span><span>TRANSIT</span></div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-orange-500"></span><span>PERBANTUAN</span></div>
                     </div>
                 </div>
 
@@ -718,6 +721,90 @@
                 </div>
             </section>
 
+            <!-- ========================================================= -->
+            <!-- PORTAL KARYAWAN VIEWS (CEK BED KOSONG & LAPOR KERUSAKAN)  -->
+            <!-- ========================================================= -->
+
+            <!-- KARYAWAN VIEW 1: CEK KETERSEDIAAN BED -->
+            <section id="k-pane-ketersediaan" class="hidden space-y-6">
+                <div class="bg-gradient-to-r from-[#EFE5D1] via-[#E5D3B3] to-[#F4EDE0] rounded-2xl p-5 border border-[#D4C09A]/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white/90 text-stone-800 border border-[#CBB58B] mb-1">Portal Karyawan PT REI</span>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-stone-900">Informasi Ketersediaan Kamar & Kasur Mess</h2>
+                        <p class="text-xs text-stone-700 mt-0.5">Cek daftar kasur yang tersedia (<strong>VACANT</strong>) secara real-time di seluruh gedung mess.</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/90 px-3.5 py-2 rounded-xl border border-[#CBB58B]/60">
+                        <span class="text-xs font-bold text-slate-600">Filter Gedung:</span>
+                        <select id="karyawan-building-filter" onchange="renderKaryawanAvailability()" class="text-xs font-extrabold text-slate-900 bg-transparent outline-none cursor-pointer">
+                            <option value="Semua">Semua Gedung</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="karyawan-availability-container" class="space-y-6"></div>
+            </section>
+
+            <!-- KARYAWAN VIEW 2: FORM LAPOR KERUSAKAN -->
+            <section id="k-pane-lapor-kerusakan" class="hidden space-y-6">
+                <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-100 text-orange-800 mb-1">Layanan Fasilitas Mess</span>
+                        <h2 class="text-lg font-extrabold text-slate-900">🛠️ Form Laporan Kerusakan Fasilitas Mess</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Laporkan kendala AC, lampu, air, atau kasur rusak agar segera ditindaklanjuti oleh tim GA / HR.</p>
+                    </div>
+
+                    <form onsubmit="handleKaryawanDamageSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Nama Lengkap Pelapor <span class="text-rose-500">*</span></label>
+                                <input type="text" id="k-dmg-nama" required placeholder="Nama Anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-rei-gold outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">No. WhatsApp Aktif <span class="text-rose-500">*</span></label>
+                                <input type="text" id="k-dmg-wa" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-rei-gold outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Lokasi Gedung <span class="text-rose-500">*</span></label>
+                                <select id="k-dmg-building" onchange="updateKaryawanDamageRoomsDropdown()" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-rei-gold outline-none">
+                                    <option value="">-- Pilih Gedung --</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Kamar / Nomor Bed <span class="text-rose-500">*</span></label>
+                                <select id="k-dmg-lokasi" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-rei-gold outline-none">
+                                    <option value="">-- Pilih Kamar / Bed --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Kategori Kerusakan <span class="text-rose-500">*</span></label>
+                            <select id="k-dmg-kategori" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-rei-gold outline-none">
+                                <option value="AC / Pendingin Ruangan">AC / Pendingin Ruangan</option>
+                                <option value="Kelistrikan / Lampu">Kelistrikan / Lampu</option>
+                                <option value="Sanitasi / Pipa / Air">Sanitasi / Pipa / Air</option>
+                                <option value="Kasur / Perabotan">Kasur / Perabotan</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Detail Kerusakan <span class="text-rose-500">*</span></label>
+                            <textarea id="k-dmg-desc" rows="3" required placeholder="Jelaskan kondisi kerusakan secara singkat dan jelas..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-rei-gold outline-none"></textarea>
+                        </div>
+
+                        <div class="pt-2 flex justify-end">
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-[#E8C975] font-extrabold text-xs sm:text-sm shadow transition">
+                                Kirim Laporan Kerusakan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
         </main>
     </div>
 
@@ -797,6 +884,7 @@
                             <option value="Tetap (Permanent)">Tetap (Permanent)</option>
                             <option value="Training / Masa Percobaan">Training / Masa Percobaan</option>
                             <option value="Transit Dinas">Transit Dinas</option>
+                            <option value="Perbantuan">Perbantuan</option>
                         </select>
                     </div>
                 </div>
@@ -912,6 +1000,7 @@
                         <option value="Tetap (Permanent)">Tetap (Permanent)</option>
                         <option value="Training / Masa Percobaan">Training / Masa Percobaan</option>
                         <option value="Transit Dinas">Transit Dinas</option>
+                        <option value="Perbantuan">Perbantuan</option>
                     </select>
                 </div>
                 <div>
@@ -1260,7 +1349,7 @@
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                             Sistem Aktif
                         </span>
-                        <span>v3.1 Enterprise</span>
+                        <span>v3.2 Enterprise</span>
                     </div>
                 </div>
             </div>
@@ -1284,7 +1373,7 @@
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                                 </span>
-                                <input type="text" id="admin-user-input" required autocomplete="username" placeholder="Masukkan username HR Admin" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-rei-gold-dark focus:ring-2 focus:ring-rei-gold/40 outline-none transition">
+                                <input type="text" id="admin-user-input" required autocomplete="username" placeholder="HR ADMIN" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-rei-gold-dark focus:ring-2 focus:ring-rei-gold/40 outline-none transition">
                             </div>
                         </div>
 
@@ -1296,7 +1385,7 @@
                                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                                 </span>
-                                <input type="password" id="admin-pass-input" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-rei-gold-dark focus:ring-2 focus:ring-rei-gold/40 outline-none transition">
+                                <input type="password" id="admin-pass-input" required autocomplete="current-password" placeholder="••••••••" class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-rei-gold-dark focus:ring-2 focus:ring-rei-gold/40 outline-none transition">
                                 <button type="button" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 transition">
                                     <svg id="eye-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                                     <svg id="eye-icon-closed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
@@ -1304,7 +1393,7 @@
                             </div>
                         </div>
 
-                        <div class="pt-2">
+                        <div class="pt-2 space-y-2.5">
                             <button type="submit" class="w-full py-3 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-[#E8C975] font-extrabold text-xs sm:text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
                                 <span>Masuk ke Workspace Admin</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -1348,7 +1437,9 @@
         // APP STATE & DEFAULT MASTER DATA
         // ==========================================
         let appState = {
+            roleMode: 'admin',
             currentAdminTab: 'master',
+            currentKaryawanTab: 'ketersediaan',
             currentReportTab: 'checkin',
             selectedBuildingFilter: 'Semua',
             kalenderBuildingFilter: 'Semua',
@@ -1794,6 +1885,9 @@
             if (kat.includes('Transit')) {
                 return { badge: 'bg-amber-100 text-amber-800', border: 'border-amber-300 hover:border-amber-500', bg: 'bg-amber-50/50', label: 'TRANSIT' };
             }
+            if (kat.includes('Perbantuan')) {
+                return { badge: 'bg-orange-100 text-orange-800', border: 'border-orange-300 hover:border-orange-500', bg: 'bg-orange-50/50', label: 'PERBANTUAN' };
+            }
             return { badge: 'bg-purple-100 text-purple-800', border: 'border-purple-300 hover:border-purple-500', bg: 'bg-purple-50/50', label: 'PERMANENT' };
         }
 
@@ -1912,16 +2006,23 @@
             e.preventDefault();
             const user = (document.getElementById('admin-user-input').value || '').trim();
             const pass = (document.getElementById('admin-pass-input').value || '').trim();
-            if (!user || !pass) {
-                showToast('Masukkan username dan password!', 'error');
+            if (user.toUpperCase() !== 'HR ADMIN' || pass !== 'HRDREI01') {
+                showToast('Username atau password salah! Gunakan username: HR ADMIN, password: HRDREI01', 'error');
                 return;
             }
             sessionStorage.setItem('rei_mess_admin_session_auth', 'true');
-            sessionStorage.setItem('rei_mess_admin_username', user);
+            sessionStorage.setItem('rei_mess_admin_username', 'Mode HR ADMIN');
             const headerName = document.getElementById('header-admin-name');
-            if (headerName) headerName.textContent = `Admin: ${user}`;
+            if (headerName) headerName.textContent = 'Mode HR ADMIN';
             closeAdminLoginModal();
-            showToast(`Selamat datang, ${user}!`, 'success');
+            switchAdminTab(appState.currentAdminTab || 'master');
+            showToast('Login HR Admin berhasil!', 'success');
+        }
+
+        function enterKaryawanGuestMode() {
+            closeAdminLoginModal();
+            switchRoleMode('karyawan');
+            showToast('Anda masuk ke Portal Layanan Karyawan.', 'info');
         }
 
         function logoutAdmin() {
@@ -2102,7 +2203,7 @@
         }
 
         // ==========================================
-        // INISIALISASI & NAVIGASI ADMIN
+        // INISIALISASI & NAVIGASI ROLE / TAB
         // ==========================================
         function initAppData() {
             const savedBuildings = localStorage.getItem('rei_mess_buildings');
@@ -2128,14 +2229,14 @@
             refreshAllUI();
             switchAdminTab('master');
 
-            // Wajib login setiap kali web baru pertama kali dibuka / di-refresh
+            // Cek status sesi login admin
             localStorage.removeItem('rei_mess_admin_auth');
             if (sessionStorage.getItem('rei_mess_admin_session_auth') !== 'true') {
                 openAdminLoginModal();
             } else {
                 const savedUser = sessionStorage.getItem('rei_mess_admin_username');
                 const headerName = document.getElementById('header-admin-name');
-                if (savedUser && headerName) headerName.textContent = `Admin: ${savedUser}`;
+                if (savedUser && headerName) headerName.textContent = savedUser;
             }
 
             syncFromGoogleSheet(false);
@@ -2153,10 +2254,10 @@
             renderKalenderView();
             renderAdminTables();
             renderReportTables();
+            renderKaryawanAvailability();
         }
 
-        function switchAdminTab(tabId) {
-            appState.currentAdminTab = tabId;
+        function hideAllWorkspacePanes() {
             ['dashboard', 'aktivitas', 'pemesanan', 'kalender', 'master', 'kerusakan-admin', 'laporan'].forEach(t => {
                 const pane = document.getElementById(`a-pane-${t}`);
                 const btn = document.getElementById(`a-nav-${t}`);
@@ -2165,6 +2266,53 @@
                     btn.className = "w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-stone-700 hover:bg-[#EFE6D5] transition-all text-left";
                 }
             });
+            ['ketersediaan', 'lapor-kerusakan'].forEach(kt => {
+                const pane = document.getElementById(`k-pane-${kt}`);
+                const btn = document.getElementById(`k-nav-${kt}`);
+                if (pane) pane.classList.add('hidden');
+                if (btn) {
+                    btn.className = "w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-stone-700 hover:bg-[#EFE6D5] transition-all text-left";
+                }
+            });
+        }
+
+        function switchRoleMode(mode) {
+            appState.roleMode = mode;
+            const btnKaryawan = document.getElementById('btn-mode-karyawan');
+            const btnAdmin = document.getElementById('btn-mode-admin');
+            const menuAdminGroup = document.getElementById('menu-group-admin');
+            const adminHeaderCtrl = document.getElementById('admin-header-controls');
+
+            if (mode === 'karyawan') {
+                if (btnKaryawan) btnKaryawan.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-stone-900 text-[#E8C975] shadow-2xs transition";
+                if (btnAdmin) btnAdmin.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 transition";
+                if (menuAdminGroup) menuAdminGroup.classList.add('hidden');
+                if (adminHeaderCtrl) adminHeaderCtrl.classList.add('hidden');
+                switchKaryawanTab(appState.currentKaryawanTab || 'ketersediaan');
+            } else {
+                // Pastikan admin sudah login sebelum mengakses menu HR Admin
+                if (sessionStorage.getItem('rei_mess_admin_session_auth') !== 'true') {
+                    openAdminLoginModal();
+                    return;
+                }
+                if (btnAdmin) btnAdmin.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-stone-900 text-[#E8C975] shadow-2xs transition";
+                if (btnKaryawan) btnKaryawan.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 transition";
+                if (menuAdminGroup) menuAdminGroup.classList.remove('hidden');
+                if (adminHeaderCtrl) adminHeaderCtrl.classList.remove('hidden');
+                switchAdminTab(appState.currentAdminTab || 'master');
+            }
+        }
+
+        function switchAdminTab(tabId) {
+            if (sessionStorage.getItem('rei_mess_admin_session_auth') !== 'true') {
+                openAdminLoginModal();
+                return;
+            }
+            appState.roleMode = 'admin';
+            appState.currentAdminTab = tabId;
+
+            hideAllWorkspacePanes();
+
             const activePane = document.getElementById(`a-pane-${tabId}`);
             const activeBtn = document.getElementById(`a-nav-${tabId}`);
             if (activePane) activePane.classList.remove('hidden');
@@ -2173,6 +2321,21 @@
             }
             closeMobileSidebarIfOpen();
             refreshAllUI();
+        }
+
+        function switchKaryawanTab(tabId) {
+            appState.currentKaryawanTab = tabId;
+            hideAllWorkspacePanes();
+
+            const activePane = document.getElementById(`k-pane-${tabId}`);
+            const activeBtn = document.getElementById(`k-nav-${tabId}`);
+            if (activePane) activePane.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.className = "w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-extrabold transition-all text-left bg-[#DFC89E] text-stone-950 shadow-2xs border border-[#8C6212]/70";
+            }
+            closeMobileSidebarIfOpen();
+            populateSelectDropdowns();
+            renderKaryawanAvailability();
         }
 
         // ==========================================
@@ -2197,11 +2360,125 @@
                 kalBldDrop.value = buildings.includes(currentKalBld) || currentKalBld === 'Semua' ? currentKalBld : 'Semua';
             }
             updateKalenderRoomDropdown();
+
+            // Dropdown Portal Karyawan
+            const kBldDrop = document.getElementById('karyawan-building-filter');
+            if (kBldDrop) {
+                const prev = kBldDrop.value || 'Semua';
+                kBldDrop.innerHTML = `<option value="Semua">Semua Gedung (${buildings.length})</option>` +
+                    buildings.map(b => `<option value="${b}">${b}</option>`).join('');
+                kBldDrop.value = buildings.includes(prev) || prev === 'Semua' ? prev : 'Semua';
+            }
+
+            const kDmgBld = document.getElementById('k-dmg-building');
+            if (kDmgBld && kDmgBld.options.length <= 1) {
+                kDmgBld.innerHTML = `<option value="">-- Pilih Gedung --</option>` +
+                    buildings.map(b => `<option value="${b}">${b}</option>`).join('');
+            }
         }
 
         function setBuildingFilter(val) {
             appState.selectedBuildingFilter = val;
             renderRooms();
+        }
+
+        // ==========================================
+        // PORTAL KARYAWAN: KETERSEDIAAN BED & KERUSAKAN
+        // ==========================================
+        function renderKaryawanAvailability() {
+            const container = document.getElementById('karyawan-availability-container');
+            if (!container) return;
+
+            const filterBld = document.getElementById('karyawan-building-filter')?.value || 'Semua';
+            const buildings = filterBld === 'Semua' ? getAllBuildings() : [filterBld];
+
+            container.innerHTML = buildings.map(bld => {
+                const bldBeds = appState.rooms.filter(r => r.building === bld);
+                const vacantCount = bldBeds.filter(r => r.status === 'VACANT').length;
+
+                const roomsMap = new Map();
+                bldBeds.forEach(bed => {
+                    const roomName = getRoomPrefixFromCode(bed.code);
+                    if (!roomsMap.has(roomName)) roomsMap.set(roomName, []);
+                    roomsMap.get(roomName).push(bed);
+                });
+
+                const roomCards = Array.from(roomsMap.entries()).map(([roomName, beds]) => {
+                    const roomVacant = beds.filter(b => b.status === 'VACANT').length;
+                    const bedBadges = beds.map(b => {
+                        const isVacant = b.status === 'VACANT';
+                        const suffix = getBedSuffixFromCode(b.code);
+                        return `
+                            <div class="px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center justify-between ${isVacant ? 'bg-emerald-50 border-emerald-200 text-emerald-900 font-bold' : 'bg-slate-100 border-slate-200 text-slate-400'}">
+                                <span>🛏️ ${suffix}</span>
+                                <span class="text-[9px] uppercase px-1.5 py-0.5 rounded ${isVacant ? 'bg-emerald-600 text-white' : 'bg-slate-300 text-slate-600'}">${isVacant ? 'KOSONG' : 'TERISI'}</span>
+                            </div>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                                <h4 class="text-xs font-extrabold text-slate-900">🚪 ${roomName}</h4>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${roomVacant > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">${roomVacant} Bed Kosong</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-1.5">${bedBadges}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-xl border border-slate-200">
+                            <h3 class="text-sm font-extrabold text-slate-900">🏢 Gedung ${bld}</h3>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">Tersedia: ${vacantCount} dari ${bldBeds.length} Bed</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${roomCards}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateKaryawanDamageRoomsDropdown() {
+            const bld = document.getElementById('k-dmg-building').value;
+            const lokSel = document.getElementById('k-dmg-lokasi');
+            if (!bld) {
+                lokSel.innerHTML = `<option value="">-- Pilih Kamar / Bed --</option>`;
+                return;
+            }
+            const beds = appState.rooms.filter(r => r.building === bld);
+            const roomNames = [...new Set(beds.map(b => getRoomPrefixFromCode(b.code)))];
+            lokSel.innerHTML = `<option value="Area Umum ${bld}">Area Umum ${bld}</option>` +
+                roomNames.map(rn => `<option value="Kamar ${rn}">Kamar ${rn}</option>`).join('') +
+                beds.map(b => `<option value="${b.code}">Bed: ${b.code}</option>`).join('');
+        }
+
+        function handleKaryawanDamageSubmit(e) {
+            e.preventDefault();
+            const pelapor = document.getElementById('k-dmg-nama').value.trim();
+            const wa = document.getElementById('k-dmg-wa').value.trim();
+            const lokasi = document.getElementById('k-dmg-lokasi').value;
+            const kategori = document.getElementById('k-dmg-kategori').value;
+            const deskripsi = document.getElementById('k-dmg-desc').value.trim();
+
+            appState.damages.unshift(normalizeDamageItem({
+                id: 'DMG-' + String(Date.now()).slice(-6),
+                tanggal: getTodayISO(),
+                pelapor,
+                wa,
+                lokasi,
+                kategori,
+                deskripsi,
+                feedback: '-',
+                status: 'PENDING'
+            }));
+
+            saveAppData();
+            document.getElementById('k-dmg-nama').value = '';
+            document.getElementById('k-dmg-wa').value = '';
+            document.getElementById('k-dmg-desc').value = '';
+            refreshAllUI();
+            showToast('Terima kasih! Laporan kerusakan Anda telah dikirim ke tim GA / HR.', 'success');
         }
 
         // ==========================================
@@ -2275,7 +2552,6 @@
                 const vacantCount = bldBeds.filter(r => r.status === 'VACANT').length;
                 const occupiedCount = bldBeds.length - vacantCount;
 
-                // Kelompokkan berdasarkan nama kamar (prefix sebelum kode bed terakhir)
                 const roomsMap = new Map();
                 bldBeds.forEach(bed => {
                     const roomName = getRoomPrefixFromCode(bed.code);
@@ -3098,7 +3374,6 @@
                 </table>
             ` : `<div class="p-6 text-center text-xs text-slate-400">Tidak ada kasur pada filter gedung/kamar ini.</div>`;
 
-            // Render detail table di bawah matriks
             if (detailTableBody) {
                 const searchQ = (document.getElementById('kalender-search-input')?.value || '').toLowerCase().trim();
                 let activeBookings = appState.bookings.filter(b => b.approvalStatus === 'CEK IN');
@@ -3309,11 +3584,11 @@
             showToast('Laporan kerusakan berhasil dicatat!', 'success');
         }
 
-        function openDamageFeedbackModal(dmgId) {
-            const dmg = appState.damages.find(d => d.id === dmgId);
-            if (!dmg) return;
-            document.getElementById('feedback-damage-id').value = dmg.id;
-            document.getElementById('feedback-text-input').value = dmg.feedback && dmg.feedback !== '-' ? dmg.feedback : '';
+        function openDamageFeedbackModal(id) {
+            const d = appState.damages.find(item => item.id === id);
+            if (!d) return;
+            document.getElementById('feedback-damage-id').value = d.id;
+            document.getElementById('feedback-text-input').value = d.feedback !== '-' ? d.feedback : '';
             const modal = document.getElementById('damage-feedback-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -3329,24 +3604,23 @@
             e.preventDefault();
             const id = document.getElementById('feedback-damage-id').value;
             const feedback = document.getElementById('feedback-text-input').value.trim();
-            const dmg = appState.damages.find(d => d.id === id);
-            if (dmg) {
-                dmg.feedback = feedback;
-                dmg.status = 'SELESAI';
-                saveAppData();
-                closeDamageFeedbackModal();
-                refreshAllUI();
-                showToast('Feedback penanganan disimpan & status menjadi SELESAI!', 'success');
-            }
+            const d = appState.damages.find(item => item.id === id);
+            if (!d) return;
+            d.feedback = feedback;
+            d.status = 'SELESAI';
+            saveAppData();
+            closeDamageFeedbackModal();
+            refreshAllUI();
+            showToast('Feedback kerusakan disimpan & ditandai SELESAI!', 'success');
         }
 
-        function openEditDamageModal(dmgId) {
-            const dmg = appState.damages.find(d => d.id === dmgId);
-            if (!dmg) return;
-            document.getElementById('edit-dmg-id').value = dmg.id;
-            document.getElementById('edit-dmg-pelapor').value = dmg.pelapor;
-            document.getElementById('edit-dmg-lokasi').value = dmg.lokasi;
-            document.getElementById('edit-dmg-desc').value = dmg.deskripsi;
+        function openEditDamageModal(id) {
+            const d = appState.damages.find(item => item.id === id);
+            if (!d) return;
+            document.getElementById('edit-dmg-id').value = d.id;
+            document.getElementById('edit-dmg-pelapor').value = d.pelapor;
+            document.getElementById('edit-dmg-lokasi').value = d.lokasi;
+            document.getElementById('edit-dmg-desc').value = d.deskripsi;
             const modal = document.getElementById('edit-damage-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -3361,47 +3635,45 @@
         function handleSaveEditDamage(e) {
             e.preventDefault();
             const id = document.getElementById('edit-dmg-id').value;
-            const dmg = appState.damages.find(d => d.id === id);
-            if (dmg) {
-                dmg.pelapor = document.getElementById('edit-dmg-pelapor').value.trim();
-                dmg.lokasi = document.getElementById('edit-dmg-lokasi').value.trim();
-                dmg.deskripsi = document.getElementById('edit-dmg-desc').value.trim();
-                saveAppData();
-                closeEditDamageModal();
-                refreshAllUI();
-                showToast('Laporan kerusakan diperbarui!', 'success');
-            }
+            const d = appState.damages.find(item => item.id === id);
+            if (!d) return;
+            d.pelapor = document.getElementById('edit-dmg-pelapor').value.trim();
+            d.lokasi = document.getElementById('edit-dmg-lokasi').value.trim();
+            d.deskripsi = document.getElementById('edit-dmg-desc').value.trim();
+            saveAppData();
+            closeEditDamageModal();
+            refreshAllUI();
+            showToast('Data laporan kerusakan diperbarui.', 'success');
         }
 
-        function deleteDamageReport(dmgId) {
+        function deleteDamageReport(id) {
             openConfirmModal(
                 'Hapus Laporan Kerusakan',
-                `Apakah Anda yakin ingin menghapus tiket kerusakan ${dmgId}?`,
+                'Apakah Anda yakin ingin menghapus laporan kerusakan ini?',
                 () => {
-                    appState.damages = appState.damages.filter(d => d.id !== dmgId);
+                    appState.damages = appState.damages.filter(d => d.id !== id);
                     saveAppData();
                     refreshAllUI();
-                    showToast('Laporan kerusakan dihapus.', 'success');
+                    showToast('Laporan kerusakan berhasil dihapus.', 'success');
                 }
             );
         }
 
         // ==========================================
-        // EDIT & DELETE DATA CHECK-IN (TABEL PENGHUNI / LAPORAN)
+        // EDIT DATA CHECK-IN DI TABEL PENGHUNI / LAPORAN
         // ==========================================
-        function openEditCheckinModal(bookingId) {
-            const bk = appState.bookings.find(b => b.id === bookingId);
-            if (!bk) return;
-
-            document.getElementById('edit-ci-id').value = bk.id;
-            document.getElementById('edit-ci-nik').value = bk.nik;
-            document.getElementById('edit-ci-nama').value = bk.nama;
-            document.getElementById('edit-ci-posisi').value = bk.posisi;
-            document.getElementById('edit-ci-divisi').value = bk.divisi;
-            document.getElementById('edit-ci-kategori').value = bk.kategori || 'Tetap (Permanent)';
-            document.getElementById('edit-ci-wa').value = bk.wa || '';
-            document.getElementById('edit-ci-tglin').value = formatDateDDMMYYYY(bk.tglIn);
-            document.getElementById('edit-ci-estout').value = bk.estimatedOut && bk.estimatedOut !== '-' ? formatDateDDMMYYYY(bk.estimatedOut) : '';
+        function openEditCheckinModal(id) {
+            const b = appState.bookings.find(item => item.id === id);
+            if (!b) return;
+            document.getElementById('edit-ci-id').value = b.id;
+            document.getElementById('edit-ci-nik').value = b.nik;
+            document.getElementById('edit-ci-nama').value = b.nama;
+            document.getElementById('edit-ci-posisi').value = b.posisi || '';
+            document.getElementById('edit-ci-divisi').value = b.divisi || '';
+            document.getElementById('edit-ci-kategori').value = b.kategori || 'Tetap (Permanent)';
+            document.getElementById('edit-ci-wa').value = b.wa || '';
+            document.getElementById('edit-ci-tglin').value = formatDateDDMMYYYY(b.tglIn);
+            document.getElementById('edit-ci-estout').value = b.estimatedOut && b.estimatedOut !== '-' ? formatDateDDMMYYYY(b.estimatedOut) : '';
 
             const modal = document.getElementById('edit-checkin-modal');
             modal.classList.remove('hidden');
@@ -3417,25 +3689,25 @@
         function handleSaveEditCheckin(e) {
             e.preventDefault();
             const id = document.getElementById('edit-ci-id').value;
-            const bk = appState.bookings.find(b => b.id === id);
-            if (!bk) return;
+            const b = appState.bookings.find(item => item.id === id);
+            if (!b) return;
 
-            bk.nik = document.getElementById('edit-ci-nik').value.trim();
-            bk.nama = document.getElementById('edit-ci-nama').value.trim();
-            bk.posisi = document.getElementById('edit-ci-posisi').value.trim();
-            bk.divisi = document.getElementById('edit-ci-divisi').value.trim();
-            bk.kategori = document.getElementById('edit-ci-kategori').value;
-            bk.wa = document.getElementById('edit-ci-wa').value.trim();
-            bk.tglIn = formatShortDate(document.getElementById('edit-ci-tglin').value);
-            const estOutRaw = document.getElementById('edit-ci-estout').value.trim();
-            bk.estimatedOut = estOutRaw ? formatShortDate(estOutRaw) : '-';
+            b.nik = document.getElementById('edit-ci-nik').value.trim();
+            b.nama = document.getElementById('edit-ci-nama').value.trim();
+            b.posisi = document.getElementById('edit-ci-posisi').value.trim();
+            b.divisi = document.getElementById('edit-ci-divisi').value.trim();
+            b.kategori = document.getElementById('edit-ci-kategori').value;
+            b.wa = document.getElementById('edit-ci-wa').value.trim();
+            b.tglIn = formatShortDate(document.getElementById('edit-ci-tglin').value);
+            const estRaw = document.getElementById('edit-ci-estout').value.trim();
+            b.estimatedOut = estRaw ? formatShortDate(estRaw) : '-';
 
-            if (bk.approvalStatus === 'CEK IN') {
-                const bed = appState.rooms.find(r => r.code === bk.roomCode);
+            if (b.approvalStatus === 'CEK IN') {
+                const bed = appState.rooms.find(r => r.code === b.roomCode);
                 if (bed) {
-                    bed.occupantNik = bk.nik;
-                    bed.occupantName = bk.nama;
-                    bed.occupantPosisi = bk.posisi;
+                    bed.occupantNik = b.nik;
+                    bed.occupantName = b.nama;
+                    bed.occupantPosisi = b.posisi;
                 }
             }
 
@@ -3445,16 +3717,15 @@
             showToast('Data penghuni berhasil diperbarui!', 'success');
         }
 
-        function deleteBookingRecord(bookingId) {
-            const bk = appState.bookings.find(b => b.id === bookingId);
-            if (!bk) return;
-
+        function deleteCheckinRecord(id) {
+            const b = appState.bookings.find(item => item.id === id);
+            if (!b) return;
             openConfirmModal(
                 'Hapus Riwayat Check-In',
-                `Hapus data check-in atas nama ${bk.nama} (${bk.roomCode})?`,
+                `Data riwayat atas nama ${b.nama} akan dihapus. Jika masih aktif, kasur ${b.roomCode} akan dikosongkan. Lanjutkan?`,
                 () => {
-                    if (bk.approvalStatus === 'CEK IN') {
-                        const bed = appState.rooms.find(r => r.code === bk.roomCode);
+                    if (b.approvalStatus === 'CEK IN') {
+                        const bed = appState.rooms.find(r => r.code === b.roomCode);
                         if (bed) {
                             bed.status = 'VACANT';
                             bed.occupantNik = '';
@@ -3462,16 +3733,16 @@
                             bed.occupantPosisi = '';
                         }
                     }
-                    appState.bookings = appState.bookings.filter(b => b.id !== bookingId);
+                    appState.bookings = appState.bookings.filter(item => item.id !== id);
                     saveAppData();
                     refreshAllUI();
-                    showToast('Data riwayat berhasil dihapus.', 'success');
+                    showToast('Riwayat Check-In berhasil dihapus.', 'success');
                 }
             );
         }
 
         // ==========================================
-        // LAPORAN & EXPORT EXCEL (.XLSX)
+        // LAPORAN & EXPORT EXCEL (SHEETJS)
         // ==========================================
         function switchReportTab(repTab) {
             appState.currentReportTab = repTab;
@@ -3492,29 +3763,30 @@
             renderReportTables();
         }
 
-        function matchesPeriodFilter(isoDate) {
+        function matchesReportPeriod(isoDateStr) {
             const yearFilter = document.getElementById('filter-report-year')?.value || 'ALL';
             const monthFilter = document.getElementById('filter-report-month')?.value || 'ALL';
             if (yearFilter === 'ALL' && monthFilter === 'ALL') return true;
-            if (!isoDate || isoDate === '-') return false;
 
-            const parts = isoDate.split('-');
-            if (parts.length < 2) return false;
-            if (yearFilter !== 'ALL' && parts[0] !== yearFilter) return false;
-            if (monthFilter !== 'ALL' && parts[1] !== monthFilter) return false;
+            const iso = formatShortDate(isoDateStr);
+            if (!iso || iso === '-' || iso.length < 7) return false;
+            const y = iso.substring(0, 4);
+            const m = iso.substring(5, 7);
+
+            if (yearFilter !== 'ALL' && y !== yearFilter) return false;
+            if (monthFilter !== 'ALL' && m !== monthFilter) return false;
             return true;
         }
 
         function renderReportTables() {
-            // 1. Master Mess & Bed
-            const messTbody = document.getElementById('table-report-master-mess');
-            const countMess = document.getElementById('count-master-mess');
-            if (messTbody) {
-                if (countMess) countMess.textContent = `${appState.rooms.length} Bed`;
-                messTbody.innerHTML = appState.rooms.map(r => `
+            const mmBody = document.getElementById('table-report-master-mess');
+            const mmCount = document.getElementById('count-master-mess');
+            if (mmBody) {
+                if (mmCount) mmCount.textContent = `${appState.rooms.length} Bed`;
+                mmBody.innerHTML = appState.rooms.map(r => `
                     <tr class="hover:bg-slate-50">
                         <td class="p-3 font-bold">${r.building}</td>
-                        <td class="p-3 font-semibold">${r.code}</td>
+                        <td class="p-3 font-semibold text-amber-800">${r.code}</td>
                         <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.status === 'VACANT' ? 'bg-emerald-100 text-emerald-800' : 'bg-purple-100 text-purple-800'}">${r.status}</span></td>
                         <td class="p-3">${r.occupantNik || '-'}</td>
                         <td class="p-3 font-semibold">${r.occupantName || '-'}</td>
@@ -3523,78 +3795,76 @@
                 `).join('');
             }
 
-            // 2. Master Kamar
-            const kamarTbody = document.getElementById('table-report-master-kamar');
-            const countKamar = document.getElementById('count-master-kamar');
-            if (kamarTbody) {
-                const kamarMap = new Map();
+            const mkBody = document.getElementById('table-report-master-kamar');
+            const mkCount = document.getElementById('count-master-kamar');
+            if (mkBody) {
+                const roomGroups = new Map();
                 appState.rooms.forEach(r => {
                     const key = `${r.building}|||${getRoomPrefixFromCode(r.code)}`;
-                    if (!kamarMap.has(key)) kamarMap.set(key, { building: r.building, room: getRoomPrefixFromCode(r.code), total: 0, occupied: 0, vacant: 0 });
-                    const item = kamarMap.get(key);
-                    item.total++;
-                    if (r.status === 'VACANT') item.vacant++; else item.occupied++;
+                    if (!roomGroups.has(key)) roomGroups.set(key, { building: r.building, room: getRoomPrefixFromCode(r.code), total: 0, occupied: 0, vacant: 0 });
+                    const g = roomGroups.get(key);
+                    g.total++;
+                    if (r.status === 'VACANT') g.vacant++;
+                    else g.occupied++;
                 });
-                const kamarArr = Array.from(kamarMap.values());
-                if (countKamar) countKamar.textContent = `${kamarArr.length} Kamar`;
-                kamarTbody.innerHTML = kamarArr.map(k => `
+                const list = Array.from(roomGroups.values());
+                if (mkCount) mkCount.textContent = `${list.length} Kamar`;
+                mkBody.innerHTML = list.map(g => `
                     <tr class="hover:bg-slate-50">
-                        <td class="p-3 font-bold">${k.building}</td>
-                        <td class="p-3 font-semibold">${k.room}</td>
-                        <td class="p-3">${k.total} Bed</td>
-                        <td class="p-3 text-purple-700 font-bold">${k.occupied}</td>
-                        <td class="p-3 text-emerald-700 font-bold">${k.vacant}</td>
+                        <td class="p-3 font-bold">${g.building}</td>
+                        <td class="p-3 font-extrabold text-slate-900">${g.room}</td>
+                        <td class="p-3">${g.total} Bed</td>
+                        <td class="p-3 text-purple-700 font-bold">${g.occupied}</td>
+                        <td class="p-3 text-emerald-700 font-bold">${g.vacant}</td>
                     </tr>
                 `).join('');
             }
 
-            // 3. Data Check-In
-            const ciTbody = document.getElementById('table-report-checkin');
-            const countCi = document.getElementById('count-checkin');
-            const filteredBookings = appState.bookings.filter(b => matchesPeriodFilter(formatShortDate(b.tglIn)));
-            if (countCi) countCi.textContent = `${filteredBookings.length} Data`;
-            if (ciTbody) {
-                ciTbody.innerHTML = filteredBookings.length > 0 ? filteredBookings.map(b => `
+            const ciBody = document.getElementById('table-report-checkin');
+            const ciCount = document.getElementById('count-checkin');
+            if (ciBody) {
+                const filteredBookings = appState.bookings.filter(b => matchesReportPeriod(b.tglIn));
+                if (ciCount) ciCount.textContent = `${filteredBookings.length} Data`;
+                ciBody.innerHTML = filteredBookings.length > 0 ? filteredBookings.map(b => `
                     <tr class="hover:bg-slate-50">
                         <td class="p-3 font-mono text-[11px]">${b.id}</td>
                         <td class="p-3"><div class="font-bold text-slate-900">${b.nama}</div><div class="text-[11px] text-slate-500">${b.nik}</div></td>
                         <td class="p-3"><div>${b.posisi || '-'}</div><div class="text-[11px] text-slate-500">${b.divisi || '-'}</div></td>
-                        <td class="p-3 font-bold">${b.roomCode}</td>
+                        <td class="p-3 font-bold text-amber-800">${b.roomCode}</td>
                         <td class="p-3">${b.kategori}</td>
                         <td class="p-3">${formatDateDDMMYYYY(b.tglIn)}</td>
                         <td class="p-3">${formatDateDDMMYYYY(b.estimatedOut)}</td>
-                        <td class="p-3">${formatDateDDMMYYYY(b.actualOut)}</td>
+                        <td class="p-3">${formatDateDDMMYYYY(b.tglOut)}</td>
                         <td class="p-3">${b.actualOutTime || '-'}</td>
                         <td class="p-3">${b.alasanOut || '-'}</td>
                         <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${b.approvalStatus === 'CEK IN' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">${b.approvalStatus}</span></td>
                         <td class="p-3 text-center">
                             <div class="flex items-center justify-center gap-1">
-                                <button type="button" onclick="openEditCheckinModal('${b.id}')" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[10px]">Edit</button>
-                                <button type="button" onclick="deleteBookingRecord('${b.id}')" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[10px]">Hapus</button>
+                                <button type="button" onclick="openEditCheckinModal('${b.id}')" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[10px] font-bold">Edit</button>
+                                <button type="button" onclick="deleteCheckinRecord('${b.id}')" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-bold">Hapus</button>
                             </div>
                         </td>
                     </tr>
-                `).join('') : `<tr><td colspan="12" class="p-6 text-center text-slate-400">Tidak ada data check-in pada periode ini.</td></tr>`;
+                `).join('') : `<tr><td colspan="12" class="p-6 text-center text-slate-400">Tidak ada data Check-In pada periode ini.</td></tr>`;
             }
 
-            // 4. Laporan Kerusakan
-            const dmgTbody = document.getElementById('table-report-kerusakan');
-            const countDmg = document.getElementById('count-kerusakan');
-            const filteredDamages = appState.damages.filter(d => matchesPeriodFilter(formatShortDate(d.tanggal)));
-            if (countDmg) countDmg.textContent = `${filteredDamages.length} Data`;
-            if (dmgTbody) {
-                dmgTbody.innerHTML = filteredDamages.length > 0 ? filteredDamages.map(d => `
+            const dmgBody = document.getElementById('table-report-kerusakan');
+            const dmgCount = document.getElementById('count-kerusakan');
+            if (dmgBody) {
+                const filteredDmg = appState.damages.filter(d => matchesReportPeriod(d.tanggal));
+                if (dmgCount) dmgCount.textContent = `${filteredDmg.length} Data`;
+                dmgBody.innerHTML = filteredDmg.length > 0 ? filteredDmg.map(d => `
                     <tr class="hover:bg-slate-50">
                         <td class="p-3 font-bold">${d.id}</td>
                         <td class="p-3">${formatDateDDMMYYYY(d.tanggal)}</td>
                         <td class="p-3">${d.pelapor}</td>
-                        <td class="p-3 font-bold">${d.lokasi}</td>
+                        <td class="p-3 font-bold text-amber-800">${d.lokasi}</td>
                         <td class="p-3">${d.kategori}</td>
                         <td class="p-3">${d.deskripsi}</td>
                         <td class="p-3">${d.feedback || '-'}</td>
                         <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${d.status === 'SELESAI' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${d.status}</span></td>
                         <td class="p-3 text-center">
-                            <button type="button" onclick="openDamageFeedbackModal('${d.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white font-bold text-[10px]">Feedback</button>
+                            <button type="button" onclick="openDamageFeedbackModal('${d.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold">Update</button>
                         </td>
                     </tr>
                 `).join('') : `<tr><td colspan="9" class="p-6 text-center text-slate-400">Tidak ada data kerusakan pada periode ini.</td></tr>`;
@@ -3603,17 +3873,17 @@
 
         function exportCurrentReportExcel() {
             if (typeof XLSX === 'undefined') {
-                showToast('Library Excel belum siap, coba beberapa saat lagi.', 'error');
+                showToast('Library Excel belum siap, coba beberapa detik lagi.', 'error');
                 return;
             }
-
-            const tab = appState.currentReportTab;
+            const tab = appState.currentReportTab || 'checkin';
             let rows = [];
             let sheetName = 'Laporan';
-            let fileName = `Laporan_Mess_${tab}_${getTodayISO()}.xlsx`;
+            let fileName = 'Laporan_Mess_REI.xlsx';
 
             if (tab === 'master-mess') {
                 sheetName = 'Master Mess & Bed';
+                fileName = `Master_Mess_Bed_${getTodayISO()}.xlsx`;
                 rows = appState.rooms.map(r => ({
                     'Gedung': r.building,
                     'Kode Bed': r.code,
@@ -3624,55 +3894,61 @@
                 }));
             } else if (tab === 'master-kamar') {
                 sheetName = 'Master Kamar';
-                const kamarMap = new Map();
+                fileName = `Master_Kamar_${getTodayISO()}.xlsx`;
+                const roomGroups = new Map();
                 appState.rooms.forEach(r => {
                     const key = `${r.building}|||${getRoomPrefixFromCode(r.code)}`;
-                    if (!kamarMap.has(key)) kamarMap.set(key, { Gedung: r.building, 'Nomor Kamar': getRoomPrefixFromCode(r.code), 'Kapasitas Bed': 0, 'Terisi': 0, 'Kosong': 0 });
-                    const item = kamarMap.get(key);
-                    item['Kapasitas Bed']++;
-                    if (r.status === 'VACANT') item['Kosong']++; else item['Terisi']++;
+                    if (!roomGroups.has(key)) roomGroups.set(key, { building: r.building, room: getRoomPrefixFromCode(r.code), total: 0, occupied: 0, vacant: 0 });
+                    const g = roomGroups.get(key);
+                    g.total++;
+                    if (r.status === 'VACANT') g.vacant++;
+                    else g.occupied++;
                 });
-                rows = Array.from(kamarMap.values());
-            } else if (tab === 'checkin') {
-                sheetName = 'Data Check-In';
-                rows = appState.bookings
-                    .filter(b => matchesPeriodFilter(formatShortDate(b.tglIn)))
-                    .map(b => ({
-                        'ID': b.id,
-                        'NIK': b.nik,
-                        'Nama': b.nama,
-                        'Posisi': b.posisi,
-                        'Divisi': b.divisi,
-                        'No WA': b.wa,
-                        'Gedung': b.building,
-                        'Kode Bed': b.roomCode,
-                        'Kategori': b.kategori,
-                        'Tanggal Check-In': formatDateDDMMYYYY(b.tglIn),
-                        'Estimasi Check-Out': formatDateDDMMYYYY(b.estimatedOut),
-                        'Tanggal Check-Out Aktual': formatDateDDMMYYYY(b.actualOut),
-                        'Jam Check-Out': b.actualOutTime || '-',
-                        'Alasan Keluar': b.alasanOut || '-',
-                        'Status': b.approvalStatus
-                    }));
+                rows = Array.from(roomGroups.values()).map(g => ({
+                    'Gedung': g.building,
+                    'Nomor Kamar': g.room,
+                    'Kapasitas Bed': g.total,
+                    'Terisi (Cek In)': g.occupied,
+                    'Kosong (Vacant)': g.vacant
+                }));
             } else if (tab === 'kerusakan') {
                 sheetName = 'Laporan Kerusakan';
-                rows = appState.damages
-                    .filter(d => matchesPeriodFilter(formatShortDate(d.tanggal)))
-                    .map(d => ({
-                        'ID Tiket': d.id,
-                        'Tanggal': formatDateDDMMYYYY(d.tanggal),
-                        'Pelapor': d.pelapor,
-                        'No WA': d.wa,
-                        'Lokasi': d.lokasi,
-                        'Kategori': d.kategori,
-                        'Deskripsi': d.deskripsi,
-                        'Feedback Admin': d.feedback || '-',
-                        'Status': d.status
-                    }));
+                fileName = `Laporan_Kerusakan_${getTodayISO()}.xlsx`;
+                rows = appState.damages.filter(d => matchesReportPeriod(d.tanggal)).map(d => ({
+                    'ID Tiket': d.id,
+                    'Tanggal': formatDateDDMMYYYY(d.tanggal),
+                    'Pelapor': d.pelapor,
+                    'No WhatsApp': d.wa,
+                    'Lokasi': d.lokasi,
+                    'Kategori': d.kategori,
+                    'Deskripsi': d.deskripsi,
+                    'Feedback Admin': d.feedback || '-',
+                    'Status': d.status
+                }));
+            } else {
+                sheetName = 'Data Check-In';
+                fileName = `Laporan_CheckIn_Mess_${getTodayISO()}.xlsx`;
+                rows = appState.bookings.filter(b => matchesReportPeriod(b.tglIn)).map(b => ({
+                    'ID': b.id,
+                    'NIK': b.nik,
+                    'Nama Lengkap': b.nama,
+                    'Posisi': b.posisi || '-',
+                    'Divisi': b.divisi || '-',
+                    'No WhatsApp': b.wa || '-',
+                    'Gedung': b.building,
+                    'Kode Bed': b.roomCode,
+                    'Kategori Hunian': b.kategori,
+                    'Tanggal Check-In': formatDateDDMMYYYY(b.tglIn),
+                    'Estimasi Check-Out': formatDateDDMMYYYY(b.estimatedOut),
+                    'Tanggal Check-Out Aktual': formatDateDDMMYYYY(b.tglOut),
+                    'Jam Check-Out': b.actualOutTime || '-',
+                    'Alasan Check-Out': b.alasanOut || '-',
+                    'Status': b.approvalStatus
+                }));
             }
 
             if (rows.length === 0) {
-                showToast('Tidak ada data untuk diunduh pada kategori ini.', 'error');
+                showToast('Tidak ada data untuk diunduh pada filter ini.', 'error');
                 return;
             }
 
@@ -3683,7 +3959,7 @@
             showToast(`File ${fileName} berhasil diunduh!`, 'success');
         }
 
-        // Jalankan inisialisasi saat halaman dimuat
+        // Jalankan saat halaman selesai dimuat
         window.addEventListener('DOMContentLoaded', initAppData);
     </script>
 </body>
